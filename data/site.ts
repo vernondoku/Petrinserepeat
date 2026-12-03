@@ -203,5 +203,5 @@ export const faqs: { q: string; a: string }[] = [
   { q: "When does mobile grooming run?", a: `${site.mobileHours}, across the Kansas City metro. A $${site.travelFee} travel fee applies per visit.` },
   { q: "What's your cancellation policy?", a: site.cancellationPolicy + " This applies to mobile and salon appointments." },
   { q: "Do you groom cats?", a: "Yes, two ways. Our salon offers cat grooming at the North Kansas City location, and Here Kitty, our cat-only mobile service, comes to you." },
-  { q: "How do I book?", a: "Online, any time. Each service has its own booking page — mobile dog grooming, the salon, and mobile cat grooming — so pick the one you want and choose a time." },
+  { q: "How do I book?", a: "Online, any time. Each service has its own booking page — mobile dog grooming, the salon, and mobile cat grooming — so pick the one you want and choose a time. Most people finish in about two minutes." },
 ];
