@@ -42,14 +42,14 @@ export default function Page() {
         </div>
       </section>
       <Gallery kick="Groomed in the driveway" items={[
-        { img: "van-doodle-fresh", alt: "A cream Goldendoodle, freshly groomed, in a bandana in the van" },
+        { img: "van-shihtzu-longcoat", alt: "A Shih Tzu with a long coat and a bow on the van table" },
         { img: "van-gsd", alt: "A German Shepherd in a bandana in the van" },
         { img: "van-shihtzu-pair", alt: "Two Shih Tzus in bows on the van table" },
         { img: "van-golden", alt: "A Golden Retriever in the van after a groom" },
         { img: "van-sheepadoodle-tub", alt: "A sheepadoodle in the tub with its tongue out" },
         { img: "van-collie", alt: "A Rough Collie on the van table" },
-        { img: "van-cockers", alt: "Two Cocker Spaniels in the van" },
-        { img: "van-doodle-pair", alt: "Two doodles on the van table after their grooms" },
+        { img: "van-cockers", alt: "A Cavalier and a Poodle on the van table" },
+        { img: "van-tricolor-bandana", alt: "A tricolor dog in a bandana on the van table" },
       ]} />
       <MobilePolicies />
       <Reviews service="mobile" title={<>Driveway grooms, <span className="accent">rave reviews.</span></>} />

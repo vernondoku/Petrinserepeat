@@ -155,7 +155,7 @@ const services: { key: Service; icon: IconName; t: string; d: string; href: stri
   { key: "cat", icon: "cat", t: "Cat grooming", d: "Gentle, cat-specific grooming in our mobile cat spa.", href: "/cat-grooming/" },
 ];
 const serviceImg: Record<Service, { img: ImgName; alt: string; pos: string }> = {
-  mobile: { img: "van-goldendoodle-bandana", alt: "A red Goldendoodle in a bandana after a groom in the van", pos: "object-[center_12%]" },
+  mobile: { img: "van-merle-doodle", alt: "A merle doodle in a bandana on the van table", pos: "object-[center_12%]" },
   salon: { img: "salon-poodle-apricot", alt: "An apricot Standard Poodle at the salon", pos: "object-[center_8%]" },
   cat: { img: "cat-persian-salon", alt: "A black-and-white Persian cat on the grooming table", pos: "object-[center_30%]" },
 };
@@ -249,14 +249,14 @@ export function Reviews({ service, title, kick = "Hear from our clients" }: { se
 /* ---------- photo gallery ---------- */
 
 export const galleryDefault: { img: ImgName; alt: string }[] = [
-        { img: "van-doodle-fresh", alt: "A cream Goldendoodle, freshly groomed, in a bandana in the van" },
+        { img: "van-shihtzu-longcoat", alt: "A Shih Tzu with a long coat and a bow on the van table" },
         { img: "salon-husky-rainbow", alt: "A white Husky with rainbow-dyed ears" },
         { img: "dog-poodle-chiefs", alt: "dog-poodle-chiefs" },
         { img: "van-shihtzu-pair", alt: "Two Shih Tzus in bows on the van table" },
         { img: "salon-frenchie", alt: "A French Bulldog in a bandana at the salon" },
         { img: "van-sheepadoodle-tub", alt: "A sheepadoodle in the tub with its tongue out" },
         { img: "salon-goldendoodle-2", alt: "A cream Goldendoodle in a bandana at the salon" },
-        { img: "van-cockers", alt: "Two Cocker Spaniels in the van" },
+        { img: "van-cockers", alt: "A Cavalier and a Poodle on the van table" },
       ];
 
 export function Gallery({ title = <>Fresh off <span className="accent">the table.</span></>, kick = "Real clients, real grooms", items = galleryDefault }: { title?: React.ReactNode; kick?: string; items?: { img: ImgName; alt: string }[] }) {

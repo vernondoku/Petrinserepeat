@@ -1050,5 +1050,140 @@
    1200,
    1600
   ]
+ },
+ "salon-spitz-bandana": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-cockapoo": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-golden-bandana": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-chihuahua-bandana": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-schnauzer-white": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-cockapoo-bw": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-pug-bandana": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-frenchie-fawn": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-cocker-black": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "van-merle-doodle": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "van-tricolor-bandana": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "van-schnauzer-mix": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "van-shihtzu-longcoat": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-golden-table-b": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "salon-poodle-black-b": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
  }
 }

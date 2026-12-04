@@ -25,18 +25,18 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
 
 /** Real client photos rotate through the heroes until each city has its own landmark photo. */
 const heroPool: { img: ImgName; alt: string; pos: string }[] = [
-  { img: "van-doodle-fresh", alt: "A cream Goldendoodle, freshly groomed, in a bandana in the van", pos: "object-[center_30%]" },
+  { img: "van-shihtzu-longcoat", alt: "A Shih Tzu with a long coat and a bow on the van table", pos: "object-[center_30%]" },
   { img: "van-gsd", alt: "A German Shepherd in a bandana in the van", pos: "object-[center_30%]" },
-  { img: "van-goldendoodle-bandana", alt: "A red Goldendoodle in a bandana after a groom in the van", pos: "object-[center_30%]" },
+  { img: "van-merle-doodle", alt: "A merle doodle in a bandana on the van table", pos: "object-[center_30%]" },
   { img: "van-shihtzu-pair", alt: "Two Shih Tzus in bows on the van table", pos: "object-[center_35%]" },
   { img: "van-golden", alt: "A Golden Retriever in the van after a groom", pos: "object-[center_30%]" },
   { img: "van-collie", alt: "A Rough Collie on the van table", pos: "object-[center_35%]" },
   { img: "van-doodle-white", alt: "A white doodle sitting on the van table", pos: "object-[center_30%]" },
-  { img: "van-cockers", alt: "Two Cocker Spaniels in the van", pos: "object-[center_35%]" },
+  { img: "van-cockers", alt: "A Cavalier and a Poodle on the van table", pos: "object-[center_35%]" },
   { img: "van-sheltie", alt: "A Sheltie on the van table", pos: "object-[center_35%]" },
   { img: "van-cavalier", alt: "A Cavalier King Charles in the van", pos: "object-[center_30%]" },
   { img: "van-schnauzer", alt: "A black Schnauzer after a groom in the van", pos: "object-[center_30%]" },
-  { img: "van-doodle-pair", alt: "Two doodles on the van table after their grooms", pos: "object-[center_35%]" },
+  { img: "van-tricolor-bandana", alt: "A tricolor dog in a bandana on the van table", pos: "object-[center_35%]" },
   { img: "van-springer", alt: "A Springer Spaniel on the van table", pos: "object-[center_35%]" },
   { img: "van-shihtzu", alt: "A Shih Tzu after a groom in the van", pos: "object-[center_30%]" },
   { img: "van-chihuahua", alt: "A white Chihuahua in a bandana in the van", pos: "object-[center_30%]" },
