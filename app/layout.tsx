@@ -43,7 +43,7 @@ const mobile = {
   name: `${site.name} Mobile Grooming`,
   description: "Mobile dog grooming that comes to your driveway across the Kansas City metro.",
   url: `${site.url}/mobile-grooming/`,
-  telephone: "+1-816-606-4951",
+  telephone: "+1-816-643-4536",
   image: `${site.url}/media/van-side.jpg`,
   logo: `${site.url}/media/logo-mobile.png`,
   areaServed: cities.map((c) => ({ "@type": "City", name: `${c.name}, ${c.state}` })),

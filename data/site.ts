@@ -37,8 +37,8 @@ export const site = {
   } satisfies Record<Service, string>,
   /** Three Google Business Profiles, kept separate on purpose. Counts checked Nov 5, 2026. URLs open each listing's reviews. */
   google: {
-    salon: { label: "Groomery & Boutique", rating: 4.7, reviewCount: 776, url: "https://www.google.com/maps?cid=1949328932120469689" },
-    mobile: { label: "Mobile Dog Grooming", rating: 4.9, reviewCount: 38, url: "https://share.google/hWceSH24Mwr7s3pA0" },
+    salon: { label: "Groomery & Boutique", rating: 4.7, reviewCount: 780, url: "https://www.google.com/maps?cid=1949328932120469689" },
+    mobile: { label: "Mobile Dog Grooming", rating: 5.0, reviewCount: 41, url: "https://share.google/hWceSH24Mwr7s3pA0" },
     cat: { label: "Here Kitty Grooming", rating: 5.0, reviewCount: 24, url: "https://share.google/UTOLs7JPMqYGKQRgG" },
   } satisfies Record<Service, { label: string; rating: number; reviewCount: number; url: string }>,
   social: {
