@@ -5,15 +5,15 @@ import BookButton from "@/components/BookButton";
 import { site, catPricing } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Mobile Cat Grooming in Kansas City — Here Kitty",
-  description: "Gentle, cat-specific mobile grooming that comes to you across the KC metro. Haircuts, baths, brush-outs, and nail trims in a calm, cat-only mobile spa. Book online.",
+  title: "Cat Grooming Kansas City — Mobile & Salon | Pet Rinse Repeat",
+  description: "Cat grooming in Kansas City two ways: Here Kitty, our cat-only mobile spa that comes to you, or the North Kansas City salon. Haircuts, baths, brush-outs, and nail trims. Book online.",
   alternates: { canonical: "/cat-grooming/" },
 };
 
 export default function Page() {
   return (
     <>
-      <Hero kick="Mobile cat grooming" title={<>Big purrs.<br /><span className="accent">Less fuss.</span></>}
+      <Hero kick="Cat grooming in Kansas City" title={<>Big purrs.<br /><span className="accent">Less fuss.</span></>}
         blurb="Gentle, cat-specific grooming that comes to you in the KC metro, from Here Kitty, our cat-only mobile service."
         service="cat" cta="Book cat grooming" secondary={{ href: "/pricing/#cat", label: "See cat pricing" }}
         img="cat-persian-salon" alt="A black-and-white Persian cat lying calmly on the grooming table" imgPos="object-[center_40%]" placement="cat_hero" />

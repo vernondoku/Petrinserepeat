@@ -4,7 +4,7 @@ import { Hero, Tiles, Included, Steps, FAQ, FinalCTA, Reviews, MobilePolicies, G
 import { site, cities, pricingRules } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Mobile Dog Grooming in Kansas City — We Come to You",
+  title: "Mobile Dog Grooming Kansas City | We Come to You — Pet Rinse Repeat",
   description: "Professional mobile dog grooming that comes to your driveway across the Kansas City metro. Full-service haircuts, baths, and desheds in a climate-controlled van. Book online.",
   alternates: { canonical: "/mobile-grooming/" },
 };
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <Hero kick="Mobile dog grooming" title={<>Their spa.<br /><span className="accent">Your driveway.</span></>}
-        blurb="Professional dog grooming that comes to you in the Kansas City metro. No car ride, no kennel wait, no drop-off."
+      <Hero kick="Mobile dog grooming in Kansas City" title={<>Their spa.<br /><span className="accent">Your driveway.</span></>}
+        blurb="Mobile dog grooming in Kansas City that comes to you — no car ride, no kennel wait, no drop-off."
         service="mobile" cta="Book mobile grooming" call secondary={{ href: "/service-areas/", label: "Check your area" }}
         img="van-side" alt="The Pet Rinse Repeat mobile grooming van on the road in Kansas City" video={{ src: "/media/van-drive.mp4", poster: "/media/van-drive-poster.jpg" }} placement="mobile_hero" />
       <Tiles items={[
