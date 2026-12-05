@@ -62,7 +62,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/media/favicon-48.png" sizes="48x48" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([salon, mobile]) }} />
         {GTM && (
-          <script dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');` }} />
+          // Deferred GTM: dataLayer exists immediately so early pushes are kept, but gtm.js (and the
+          // Ads tag + Meta Pixel it loads) waits for the first user interaction or 3s after window load,
+          // whichever comes first. Keeps tracking intact while taking ~1s of blocking JS off first paint.
+          <script dangerouslySetInnerHTML={{ __html: `(function(w,d,i){w.dataLayer=w.dataLayer||[];var done=false;function go(){if(done)return;done=true;w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}var ev=['pointerdown','keydown','touchstart','scroll'];ev.forEach(function(e){w.addEventListener(e,go,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(go,3000);});})(window,document,'${GTM}');` }} />
         )}
       </head>
       <body>
