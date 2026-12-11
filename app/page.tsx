@@ -1,3 +1,4 @@
+import { GiftCardSection } from "@/components/GiftCardBanner";
 import { Hero, Tiles, ServiceCards, Included, Steps, TrustStrip, Reviews, FAQ, FinalCTA, Gallery } from "@/components/sections";
 
 export default function Page() {
@@ -25,6 +26,7 @@ export default function Page() {
         { icon: "van", t: "We take it from there", d: "Your groomer comes to you, or you drop by the salon. Fresh, clean, happy." },
       ]} />
       <Reviews />
+      <GiftCardSection placement="home" />
       <FAQ />
       <FinalCTA service="mobile" placement="home_final" />
     </>

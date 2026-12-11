@@ -1,3 +1,4 @@
+import { GiftCardLink } from "@/components/GiftCardBanner";
 import Link from "next/link";
 import Img from "./Img";
 import BookButton from "./BookButton";
@@ -330,9 +331,12 @@ export function FinalCTA({ service, placement, title = <>Ready for a <span class
           <h2 className="disp text-white text-[30px] md:text-[40px] m-0">{title}</h2>
           <p className="text-white/75 m-0 text-lg">{blurb}</p>
         </div>
-        <div className="relative flex flex-wrap gap-3">
-          <BookButton service={service} placement={placement} />
-          <a href={site.phoneHref} className="btn btn-ghost">{site.phone}</a>
+        <div className="relative flex flex-col gap-3 items-start md:items-end">
+          <div className="flex flex-wrap gap-3">
+            <BookButton service={service} placement={placement} />
+            <a href={site.phoneHref} className="btn btn-ghost">{site.phone}</a>
+          </div>
+          <GiftCardLink placement={`${placement}_gift`} className="text-white/85 hover:text-white underline underline-offset-4 text-sm font-semibold" />
         </div>
       </div>
     </section>

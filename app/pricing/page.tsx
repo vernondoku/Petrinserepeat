@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GiftCardSection } from "@/components/GiftCardBanner";
 import { Hero, Icon, FAQ, FinalCTA, type IconName } from "@/components/sections";
 import BookButton from "@/components/BookButton";
 import { pricingRules, mobilePricing, salonPricing, catPricing, type Service } from "@/data/site";
@@ -102,6 +103,7 @@ export default function Page() {
         { q: "What's the minimum?", a: "One hour on hourly services. After that, time is billed in 15-minute increments at a quarter of the hourly rate." },
         { q: "Who decides the service and size category?", a: "Your groomer, based on your dog's coat, build, and behavior at the appointment." },
       ]} />
+      <GiftCardSection placement="pricing" tint={false} />
       <FinalCTA service="mobile" placement="pricing_final" />
     </>
   );

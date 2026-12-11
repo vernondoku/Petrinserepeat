@@ -30,3 +30,29 @@ export default function GiftCardBanner() {
     </div>
   );
 }
+
+/** Full-width promo block for page bodies (home, pricing, service pages). */
+export function GiftCardSection({ placement, tint = true }: { placement: string; tint?: boolean }) {
+  return (
+    <section className={`wrap ${tint ? "py-14" : "pb-14"}`}>
+      <div className="relative overflow-hidden rounded-[28px] bg-pink-tint border-2 border-dashed border-pink/50 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6">
+        <div className="text-5xl md:text-6xl shrink-0" aria-hidden>🎁</div>
+        <div className="flex-1 flex flex-col gap-1">
+          <p className="kick m-0">Holiday gift cards</p>
+          <h2 className="disp text-[26px] md:text-[34px] m-0">Give the gift of <span className="accent">a clean dog.</span></h2>
+          <p className="text-ink-soft m-0 text-lg">Good toward any mobile groom, salon visit, bath or de-shed. Buy online in about 30 seconds and it lands in their inbox.</p>
+        </div>
+        <a href={GIFT_CARD_URL} target="_blank" rel="noopener" className="btn btn-primary whitespace-nowrap"
+           onClick={() => track("giftcard_click", { placement })}>Buy a gift card</a>
+      </div>
+    </section>
+  );
+}
+
+/** Small inline link for CTAs and lists. */
+export function GiftCardLink({ placement, className = "" }: { placement: string; className?: string }) {
+  return (
+    <a href={GIFT_CARD_URL} target="_blank" rel="noopener" className={className}
+       onClick={() => track("giftcard_click", { placement })}>🎁 Buy a gift card</a>
+  );
+}

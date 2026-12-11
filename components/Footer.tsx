@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site } from "@/data/site";
 import FooterTagline from "./FooterTagline";
+import { GIFT_CARD_URL } from "./GiftCardBanner";
 
 export default function Footer() {
   const a = site.address;
@@ -17,6 +18,7 @@ export default function Footer() {
           {nav.map((n) => <Link key={n.href} href={n.href} className="hover:text-white">{n.label}</Link>)}
           <Link href="/gallery/" className="hover:text-white">Photo gallery</Link>
           <Link href="/book/" className="text-[#FF6FB5] font-bold">Book a groom</Link>
+          <a href={GIFT_CARD_URL} target="_blank" rel="noopener" className="hover:text-white">🎁 Gift cards</a>
         </div>
         <div className="flex flex-col gap-2">
           <span className="kick text-white/50">Salon</span>

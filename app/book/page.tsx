@@ -1,3 +1,4 @@
+import { GIFT_CARD_URL } from "@/components/GiftCardBanner";
 import type { Metadata } from "next";
 import { Icon, type IconName } from "@/components/sections";
 import BookButton from "@/components/BookButton";
@@ -28,6 +29,11 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <div className="card p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4 bg-pink-tint border-2 border-dashed border-pink/50">
+          <span className="icon-tile" aria-hidden>🎁</span>
+          <div className="flex-1"><strong className="block text-navy text-lg">Buying for someone else?</strong><span className="text-ink-soft">Holiday gift cards work for any service above. Sent by email.</span></div>
+          <a href={GIFT_CARD_URL} target="_blank" rel="noopener" className="btn btn-primary btn-sm">Buy a gift card</a>
+        </div>
         <p className="text-ink-soft m-0">Rather talk to a person? Call <a href={site.phoneHref} className="text-pink font-semibold">{site.phone}</a> or email <a href={`mailto:${site.email}`} className="text-pink font-semibold">{site.email}</a>.</p>
       </div>
     </section>
