@@ -47,7 +47,7 @@ const RATES = {
   },
 };
 
-const LADDER = [1, 1.5, 2, 2.5, 3];
+const LADDER = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3];
 const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
 
 const SERVICES: { key: Service; t: string; d: string }[] = [
@@ -209,7 +209,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
             {hourly && (
               <>
                 <p className="text-[12.5px] text-[#9fb3d9] font-semibold mt-4 mb-1.5">If the groom runs long — {money(hourly)}/hr, billed in 15-min steps ({money(hourly / 4)} each):</p>
-                <div className="grid grid-cols-5 gap-1.5">
+                <div className="grid grid-cols-4 gap-1.5">
                   {LADDER.map((h) => (
                     <div key={h} className={`bg-white/10 rounded-lg py-2 px-1 text-center text-[12.5px] ${h === 1 ? "outline outline-2 outline-sun" : ""}`}>
                       {h} hr<b className="block text-[14px]">{money(hourly! * h)}</b>
