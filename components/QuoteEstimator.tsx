@@ -129,7 +129,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
         <div className="grid sm:grid-cols-2 gap-2.5 mb-6">
           <button type="button" className={seg(where === "mobile")} aria-pressed={where === "mobile"} onClick={() => { setWhere("mobile"); track("estimator_change", { field: "where", value: "mobile", placement }); }}>
             <strong className="block font-extrabold text-navy text-[15px]">🚐 Mobile — we come to you</strong>
-            <span className="text-[12.5px] text-ink-soft">Van in your driveway. +{money(site.travelFee)} travel fee per visit.</span>
+            <span className="text-[12.5px] text-ink-soft">Van in your driveway. <b className="text-navy">{money(site.travelFee)} travel fee</b> on every visit.</span>
           </button>
           <button type="button" className={seg(where === "salon")} aria-pressed={where === "salon"} onClick={() => { setWhere("salon"); track("estimator_change", { field: "where", value: "salon", placement }); }}>
             <strong className="block font-extrabold text-navy text-[15px]">🏠 Salon — North Kansas City</strong>
@@ -200,9 +200,9 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
               <strong className="font-extrabold">{money(base)}</strong>
             </div>
             {travel > 0 && (
-              <div className="flex justify-between items-center gap-3 px-3 py-2 text-[13px] text-[#c9d4ea]">
-                <span>+ Mobile travel fee, added to your invoice</span>
-                <strong className="font-extrabold text-white">{money(travel)}</strong>
+              <div className="flex justify-between items-center gap-3 bg-sun-soft text-navy rounded-[10px] px-3 py-2.5 mt-1.5 text-[13.5px] leading-snug">
+                <span><b>Plus a {money(travel)} travel fee</b> on every mobile visit. It&rsquo;s not in the number above &mdash; it&rsquo;s added to your invoice.</span>
+                <strong className="font-extrabold whitespace-nowrap">+{money(travel)}</strong>
               </div>
             )}
 
