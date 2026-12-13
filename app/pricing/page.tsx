@@ -1,3 +1,4 @@
+import QuoteEstimator from "@/components/QuoteEstimator";
 import type { Metadata } from "next";
 import { GiftCardSection } from "@/components/GiftCardBanner";
 import { Hero, Icon, FAQ, FinalCTA, type IconName } from "@/components/sections";
@@ -49,7 +50,7 @@ export default function Page() {
     <>
       <Hero kick="Pricing" title={<>Great grooming.<br /><span className="accent">Clear expectations.</span></>}
         blurb="Our grooming is priced by your pet's size, coat, and the services you need. Here's exactly how it works, with the rates we charge."
-        service="mobile" cta="Book mobile grooming" secondary={{ href: "#salon", label: "Salon rates" }}
+        service="mobile" cta="Book mobile grooming" secondary={{ href: "#estimator", label: "Get an estimate" }}
         img="van-team" alt="The Pet Rinse Repeat team with the mobile grooming van" placement="pricing_hero" />
       <section className="wrap -mt-6 md:-mt-8 relative z-10">
         <ul className="m-0 p-0 list-none grid md:grid-cols-3 gap-4">
@@ -63,6 +64,12 @@ export default function Page() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="wrap pt-14 pb-4" id="estimator">
+        <p className="kick">Quote estimator</p>
+        <h2 className="disp text-[30px] md:text-[40px] mt-2 mb-2">What will my dog&rsquo;s groom cost?</h2>
+        <p className="text-ink-soft text-lg max-w-2xl mb-7">Real numbers from our booking system. Pick where, what and who &mdash; you&rsquo;ll get the base price and how it grows if the groom runs long.</p>
+        <QuoteEstimator placement="pricing" />
       </section>
       <section className="wrap py-14">
         <div className="card-tint p-6 md:p-8">

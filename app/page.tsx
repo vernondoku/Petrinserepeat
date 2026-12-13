@@ -1,4 +1,5 @@
 import { GiftCardSection } from "@/components/GiftCardBanner";
+import QuoteEstimator from "@/components/QuoteEstimator";
 import { Hero, Tiles, ServiceCards, Included, Steps, TrustStrip, Reviews, FAQ, FinalCTA, Gallery } from "@/components/sections";
 
 export default function Page() {
@@ -15,6 +16,12 @@ export default function Page() {
       ]} />
       <TrustStrip />
       <ServiceCards placement="home_services" />
+      <section className="wrap py-14" id="estimate-home">
+        <p className="kick">Quote estimator</p>
+        <h2 className="disp text-[30px] md:text-[40px] mt-2 mb-2">What will my dog&rsquo;s groom cost?</h2>
+        <p className="text-ink-soft text-lg max-w-2xl mb-7">Pick where, what and who. You get the base price you&rsquo;ll see at booking, and how it grows if the groom runs long.</p>
+        <QuoteEstimator placement="home" />
+      </section>
       <Included title={<>A full refresh, <span className="accent">right outside.</span></>}
         intro="Every full-service groom covers the basics, so your dog comes out clean, comfortable, and smelling great."
         items={["Breed-appropriate haircut", "Bath & blow dry", "De-shedding (as needed)", "Ear cleaning", "Sanitary trim", "Nail trim (add-on)"]}
