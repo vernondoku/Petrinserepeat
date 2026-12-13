@@ -110,8 +110,8 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
     hourly = oodle ? r.fffHourly.oodle : r.fffHourly.standard;
     lines.push({ label: `Face, feet & fanny${oodle ? " (oodle)" : ""} · first hour`, amt: hourly, chip: "1 hr minimum" });
   }
-  if (!unavailable && where === "mobile") lines.push({ label: "Mobile travel fee", amt: r.travel });
   const base = lines.reduce((s, l) => s + l.amt, 0);
+  const travel = !unavailable && where === "mobile" ? r.travel : 0;
   headline = unavailable ? "Salon only" : fixed ? money(base) : `from ${money(base)}`;
 
   const whereLabel = where === "mobile" ? "Mobile" : "Salon";
@@ -199,6 +199,12 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
               <span>{fixed ? "Fixed price. That's the number." : "Base price you'll see at booking"}</span>
               <strong className="font-extrabold">{money(base)}</strong>
             </div>
+            {travel > 0 && (
+              <div className="flex justify-between items-center gap-3 px-3 py-2 text-[13px] text-[#c9d4ea]">
+                <span>+ Mobile travel fee, added to your invoice</span>
+                <strong className="font-extrabold text-white">{money(travel)}</strong>
+              </div>
+            )}
 
             {hourly && (
               <>
