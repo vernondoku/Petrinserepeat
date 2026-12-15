@@ -29,6 +29,7 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <p className="text-[14px] text-ink-soft m-0 -mt-2">A non-refundable deposit is required to book. It holds your spot and is applied to your groom. Cancellations within 24 hours: 50% of the service; same-day and no-shows: 100%.</p>
         <div className="card p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4 bg-pink-tint border-2 border-dashed border-pink/50">
           <span className="icon-tile" aria-hidden>🎁</span>
           <div className="flex-1"><strong className="block text-navy text-lg">Buying for someone else?</strong><span className="text-ink-soft">Holiday gift cards work for any service above. Sent by email.</span></div>

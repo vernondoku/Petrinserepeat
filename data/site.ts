@@ -28,7 +28,7 @@ export const site = {
   mobileHoursSchema: ["Mo-Su 08:30-17:30"],
   /** Confirmed by Vern Nov 5, 2026. Applies to mobile and salon. */
   cancellationPolicy: "A deposit is required to hold your appointment and is non-refundable; it is applied to your groom. Cancellations within 24 hours are charged 50% of the service; same-day cancellations and no-shows are charged 100%.",
-  depositPolicy: "Deposits are non-refundable. Your deposit holds your spot and is applied to the cost of your groom.",
+  depositPolicy: "A deposit is required to book every appointment. Deposits are non-refundable; your deposit holds your spot and is applied to the cost of your groom.",
   travelFee: 20,
   /** One MoeGo storefront per service. Confirmed by Vern Nov 4, 2026. */
   booking: {
@@ -203,8 +203,8 @@ export const faqs: { q: string; a: string }[] = [
   { q: "How is grooming priced?", a: pricingRules.summary + " Bath & brush services are a flat rate by weight. You'll see the hourly rate for your dog's service when you book." },
   { q: "Where is the salon, and when is it open?", a: `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}. ${site.salonHours}.` },
   { q: "When does mobile grooming run?", a: `${site.mobileHours}, across the Kansas City metro. A $${site.travelFee} travel fee applies per visit.` },
-  { q: "Is the deposit refundable?", a: "No. " + site.depositPolicy + " If you need to move your appointment, reschedule more than 24 hours out and the deposit carries over." },
+  { q: "Do I need a deposit, and is it refundable?", a: "Yes, and no. " + site.depositPolicy + " If you need to move your appointment, reschedule more than 24 hours out and the deposit carries over." },
   { q: "What's your cancellation policy?", a: site.cancellationPolicy + " This applies to mobile and salon appointments." },
   { q: "Do you groom cats?", a: "Yes, two ways. Our salon offers cat grooming at the North Kansas City location, and Here Kitty, our cat-only mobile service, comes to you." },
-  { q: "How do I book?", a: "Online, any time. Each service has its own booking page — mobile dog grooming, the salon, and mobile cat grooming — so pick the one you want and book at the base price. Salon visits book to a set time; for mobile, our scheduler places you on a route and confirms a window with you. Most people finish in about two minutes." },
+  { q: "How do I book?", a: "Online, any time. Each service has its own booking page — mobile dog grooming, the salon, and mobile cat grooming — so pick the one you want and book at the base price. A non-refundable deposit is required to hold the appointment. Salon visits book to a set time; for mobile, our scheduler places you on a route and confirms a window with you. Most people finish in about two minutes." },
 ];

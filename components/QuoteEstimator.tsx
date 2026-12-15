@@ -242,7 +242,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false,
             : "Salon appointments book to a set time."}
         </p>
 
-        <p className="text-[12.5px] text-[#9fb3d9] leading-relaxed mt-3 mb-0">A non-refundable deposit holds your spot and is applied to your groom.</p>
+        <p className="text-[12.5px] text-[#9fb3d9] leading-relaxed mt-3 mb-0">A deposit is required to book. It&rsquo;s non-refundable and is applied to your groom.</p>
         <div className="flex flex-wrap gap-2 mt-5">
           <a href={bookHref} className="btn btn-primary" onClick={() => track("estimator_book", { where: unavailable ? "salon" : where, service: eff, coat, lbs, placement })}>
             Book {unavailable ? "salon" : where}
