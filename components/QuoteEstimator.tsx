@@ -63,8 +63,9 @@ const COATS: { key: Coat; t: string; d: string }[] = [
   { key: "drop", t: "Drop / wire", d: "Shih Tzus, Yorkies, Schnauzers" },
 ];
 
-export default function QuoteEstimator({ placement = "pricing", compact = false }: { placement?: string; compact?: boolean }) {
-  const [where, setWhere] = useState<Where>("mobile");
+export default function QuoteEstimator({ placement = "pricing", compact = false, lockWhere }: { placement?: string; compact?: boolean; lockWhere?: Where }) {
+  const [whereState, setWhere] = useState<Where>(lockWhere ?? "mobile");
+  const where: Where = lockWhere ?? whereState;
   const [service, setService] = useState<Service>("haircut");
   const [coat, setCoat] = useState<Coat>("curly");
   const [lbs, setLbs] = useState(32);
@@ -125,6 +126,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
   return (
     <div className={`grid gap-7 items-start ${compact ? "" : "lg:grid-cols-[1.15fr_.85fr]"}`} id="estimate">
       <div className="card p-6 md:p-7">
+        {!lockWhere && (<>
         <p className="font-extrabold text-navy text-[17px] mb-3">Where?</p>
         <div className="grid sm:grid-cols-2 gap-2.5 mb-6">
           <button type="button" className={seg(where === "mobile")} aria-pressed={where === "mobile"} onClick={() => { setWhere("mobile"); track("estimator_change", { field: "where", value: "mobile", placement }); }}>
@@ -136,6 +138,9 @@ export default function QuoteEstimator({ placement = "pricing", compact = false 
             <span className="text-[12.5px] text-ink-soft">2030 Swift St. Lower hourly rates.</span>
           </button>
         </div>
+        </>)}
+        {lockWhere === "mobile" && <p className="text-[13px] text-ink-soft -mt-1 mb-5">Mobile pricing. <b className="text-navy">{money(site.travelFee)} travel fee</b> on every visit. <a href="/salon-grooming/#estimate" className="underline">Salon rates are lower →</a></p>}
+        {lockWhere === "salon" && <p className="text-[13px] text-ink-soft -mt-1 mb-5">Salon pricing at 2030 Swift St. <a href="/mobile-grooming/#estimate" className="underline">Want us to come to you? Mobile rates →</a></p>}
 
         <p className="font-extrabold text-navy text-[17px] mb-3">What does your dog need?</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-6">

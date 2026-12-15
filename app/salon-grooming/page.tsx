@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Hero, Tiles, Steps, FAQ, FinalCTA, Icon, Reviews, Gallery } from "@/components/sections";
 import Img from "@/components/Img";
 import { site, pricingRules } from "@/data/site";
+import QuoteEstimator from "@/components/QuoteEstimator";
 
 export const metadata: Metadata = {
   title: "Dog & Cat Grooming Salon in North Kansas City",
@@ -36,6 +37,12 @@ export default function Page() {
             <a href={site.phoneHref} className="btn btn-ghost btn-sm">{site.phone}</a>
           </div>
         </div>
+      </section>
+      <section className="wrap py-14" id="estimate-section">
+        <p className="kick">Salon pricing</p>
+        <h2 className="disp text-[30px] md:text-[40px] mt-2 mb-2">What will it cost at the salon?</h2>
+        <p className="text-ink-soft text-lg max-w-2xl mb-7">Pick the service, coat and weight. You get the base price you&rsquo;ll see at booking, and how it grows if the groom runs long.</p>
+        <QuoteEstimator placement="salon_page" lockWhere="salon" />
       </section>
       <Steps title="Booking a salon visit is simple." steps={[
         { icon: "chat", t: "Tell us about your pet", d: "Breed, size, and what you're after." },

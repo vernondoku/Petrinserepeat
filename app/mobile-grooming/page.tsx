@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero, Tiles, Included, Steps, FAQ, FinalCTA, Reviews, MobilePolicies, Gallery } from "@/components/sections";
 import { site, cities, pricingRules } from "@/data/site";
+import QuoteEstimator from "@/components/QuoteEstimator";
 
 export const metadata: Metadata = {
   title: "Mobile Dog Grooming Kansas City | We Come to You — Pet Rinse Repeat",
@@ -24,9 +25,15 @@ export default function Page() {
       <Included title={<>A full refresh, <span className="accent">right outside.</span></>}
         items={["Breed-appropriate haircut", "Bath & blow dry", "De-shedding (as needed)", "Ear cleaning", "Sanitary trim", "Nail trim (add-on)"]}
         img="van-doodle-tub-tongue" alt="A chocolate doodle in the van tub, soaking wet and grinning" imgPos="object-[center_40%]" />
+      <section className="wrap py-14" id="estimate-section">
+        <p className="kick">Mobile pricing</p>
+        <h2 className="disp text-[30px] md:text-[40px] mt-2 mb-2">What will it cost in the van?</h2>
+        <p className="text-ink-soft text-lg max-w-2xl mb-7">Pick the service, coat and weight. You get the base price you&rsquo;ll see at booking, and how it grows if the groom runs long.</p>
+        <QuoteEstimator placement="mobile_page" lockWhere="mobile" />
+      </section>
       <Steps title="Booking mobile grooming is simple." steps={[
         { icon: "chat", t: "Tell us about your pet", d: "Share a few details and your location." },
-        { icon: "calendar", t: "Pick your time", d: "Choose from real availability for your area." },
+        { icon: "calendar", t: "We route it", d: "Our scheduler places you on the best route and confirms a window that works." },
         { icon: "van", t: "We come to you", d: "Your dog gets a fresh, clean look at home." },
       ]} />
       <section className="wrap pb-14 md:pb-20 grid lg:grid-cols-2 gap-8">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import QuoteEstimator from "@/components/QuoteEstimator";
 import Img from "@/components/Img";
 import BookButton from "@/components/BookButton";
 import CallButton from "@/components/CallButton";
@@ -128,6 +129,13 @@ export default async function Page({ params }: { params: Promise<{ city: string 
           <p className="text-ink-soft m-0 text-[15px]">Cats must be in a carrier when the van arrives. <Link href="/cat-grooming/" className="text-pink font-semibold">About Here Kitty</Link>.</p>
           <div className="flex flex-wrap gap-3 pt-1"><BookButton service="cat" placement={p("services_cat")} className="btn-sm">Book mobile cat grooming</BookButton></div>
         </div>
+      </section>
+
+      <section className="wrap pb-14 md:pb-20" id="estimate-section">
+        <p className="kick">Mobile pricing in {c.name}</p>
+        <h2 className="disp text-[30px] md:text-[40px] mt-2 mb-2">What will it cost at your door?</h2>
+        <p className="text-ink-soft text-lg max-w-2xl mb-7">Same rates everywhere we drive. Pick the service, coat and weight for the base price you&rsquo;ll see at booking.</p>
+        <QuoteEstimator placement="service_area" lockWhere="mobile" />
       </section>
 
       {/* Reviews — honest heading, real mobile reviews */}
