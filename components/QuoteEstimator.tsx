@@ -34,7 +34,7 @@ const RATES = {
   mobile: {
     bath: { small: 100, medium: 120, large: 140, xl: 165 } as Record<TierKey, number>,
     deshedHourly: { small: 130, medium: 130, large: 170, xl: null } as Record<TierKey, number | null>,
-    haircutHourly: { standard: 130, oodle: 140 },
+    haircutHourly: { standard: 130, oodle: 140, double: 170 },
     fffHourly: { standard: 130, oodle: 140 },
     travel: site.travelFee,
   },
@@ -105,7 +105,8 @@ export default function QuoteEstimator({ placement = "pricing", compact = false,
       lines.push({ label: `Double-coat de-shed — ${tier.key === "large" || tier.key === "xl" ? "Large" : "Small / medium"} · first hour`, amt: h, chip: "1 hr minimum" });
     }
   } else if (eff === "haircut") {
-    hourly = oodle ? r.haircutHourly.oodle : r.haircutHourly.standard;
+    const hc = r.haircutHourly as { standard: number; oodle: number; double?: number };
+    hourly = coat === "double" && hc.double != null ? hc.double : oodle ? hc.oodle : hc.standard;
     lines.push({ label: `${oodle ? "Oodle" : "Full service"} groom · first hour`, amt: hourly, chip: "1 hr minimum" });
   } else {
     hourly = oodle ? r.fffHourly.oodle : r.fffHourly.standard;
@@ -113,7 +114,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false,
   }
   const base = lines.reduce((s, l) => s + l.amt, 0);
   const travel = !unavailable && where === "mobile" ? r.travel : 0;
-  headline = unavailable ? "Salon only" : fixed ? money(base) : `from ${money(base)}`;
+  headline = unavailable ? "Salon only" : fixed ? money(base) : `from ${money(base)}/hr`;
 
   const whereLabel = where === "mobile" ? "Mobile" : "Salon";
   const svcLabel = eff === "bath" ? "bath & brush out" : eff === "deshed" ? "de-shed" : eff === "haircut" ? "haircut" : "face, feet & fanny";
@@ -184,6 +185,11 @@ export default function QuoteEstimator({ placement = "pricing", compact = false,
       <div className="bg-navy text-white rounded-[20px] p-6 md:p-7 lg:sticky lg:top-24 shadow-lift" aria-live="polite">
         <p className="kick !text-[#9fb3d9] m-0">Your estimate</p>
         <div className="disp !text-white text-[52px] md:text-[56px] mt-1 mb-1">{headline}</div>
+        {!unavailable && (
+          <span className={`inline-block font-extrabold text-[13px] rounded-full px-3 py-1 mb-2 ${hourly ? "bg-sun-soft text-navy" : "bg-white/15 text-white"}`}>
+            {hourly ? "Hourly pricing" : "Fixed price"}
+          </span>
+        )}
         <p className="text-[#dfe6f5] text-[15px] m-0 mb-4">{whereLabel} {svcLabel} · {coatLabel} · {tier.label} ({tier.min}–{tier.max} lb)</p>
 
         {redirect && (
@@ -202,7 +208,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false,
             ))}
             <div className="flex justify-between items-center gap-3 bg-pink rounded-[10px] px-3 py-2.5 mt-2 text-[15px]">
               <span>{fixed ? "Fixed price. That's the number." : "Base price you'll see at booking"}</span>
-              <strong className="font-extrabold">{money(base)}</strong>
+              <strong className="font-extrabold">{money(base)}{!fixed ? "/hr" : ""}</strong>
             </div>
             {travel > 0 && (
               <div className="flex justify-between items-center gap-3 bg-sun-soft text-navy rounded-[10px] px-3 py-2.5 mt-1.5 text-[13.5px] leading-snug">
@@ -242,6 +248,7 @@ export default function QuoteEstimator({ placement = "pricing", compact = false,
             : "Salon appointments book to a set time."}
         </p>
 
+        <p className="text-[13px] text-[#c9d4ea] leading-relaxed mt-3 mb-0"><b className="text-white">Every coat is unique.</b> Groomers reserve the right to change the service based on coat type and the service you want.</p>
         <p className="text-[12.5px] text-[#9fb3d9] leading-relaxed mt-3 mb-0">A deposit is required to book. It&rsquo;s non-refundable and is applied to your groom.</p>
         <div className="flex flex-wrap gap-2 mt-5">
           <a href={bookHref} className="btn btn-primary" onClick={() => track("estimator_book", { where: unavailable ? "salon" : where, service: eff, coat, lbs, placement })}>
